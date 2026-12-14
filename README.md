@@ -66,17 +66,6 @@ The request must contain between 20 and 20,000 non-whitespace characters. A succ
 - This is a drafting aid, not a price, feasibility, legal, or acceptance decision. A person should review the output before sending it to a client.
 - The rules recognise common wording but cannot understand every domain or infer decisions that the request does not state.
 
-## Deploy
-
-BriefReady is a standard Next.js app and needs a Node-capable host. Vercel is the simplest option:
-
-```bash
-npx vercel
-npx vercel --prod
-```
-
-No environment variables are required. For another host, use `npm run build` and `npm run start`; the app listens on port 3000.
-
 ## Project layout
 
 ```text
