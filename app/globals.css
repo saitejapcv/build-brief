@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fafaf5;
+  --color-surface: #f3f1e8;
+  --color-surface-hover: #ece9dc;
+  --color-ink: #1a1a1a;
+  --color-ink-soft: #4a4a4a;
+  --color-ink-mute: #7a7a78;
+  --color-rule: #1a1a1a;
+  --color-rule-soft: rgba(26, 26, 26, 0.16);
+  --color-blueprint: #3553ff;
+  --color-blueprint-hover: #2840d6;
+  --color-tint: rgba(53, 83, 255, 0.08);
+  --color-tint-strong: rgba(53, 83, 255, 0.18);
+  --color-warn-ink: #85590c;
+  --color-warn-fill: #f5ecd9;
+  --color-fail-ink: #b0344d;
+  --color-fail-fill: #f7e4e7;
+
+  --font-display: "VT323", ui-monospace, "JetBrains Mono", monospace;
+  --font-body: "Source Serif 4", "Source Serif Pro", "Iowan Old Style", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-paper);
+  background-image: radial-gradient(var(--color-rule-soft) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-tint-strong);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-blueprint);
+  overflow-wrap: break-word;
+}
+
+/* Card headings stay in ink so the mono label and the blue number read clearly. */
+.card-title {
+  color: var(--color-ink);
+}
+
+button,
+input,
+textarea,
+select {
+  border-radius: 0;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:where(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid var(--color-blueprint);
+  outline-offset: 2px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
